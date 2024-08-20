@@ -170,14 +170,14 @@ Furthermore, customer will be able to modify and rebuilt example applications, a
 
 The FRAMOS Sensor Module Ecosystem Software Package includes LibSV - library for developing V4L2 applications, as well as sample applications demonstrating the usage of this library. In addition, the Software Package provides other tools and instructions on how to use them for streaming from an image sensor, such as LibArgus (developed by Nvidia) or GStreamer.
 
-## 1.1 Prerequisites
+## 2.1 Prerequisites
 
 - Target System with installed FRAMOS Sensor Driver
 
 - Target System with Internet access, required for automatic installation of the dependencies
 
 
-## 1.2 Installation
+## 2.2 Installation
 An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands
 
 1. Clone the Framos git repository to the Home directory on the Jetson platform:
@@ -200,7 +200,7 @@ An automated installation script covers the installation of OpenCV, LibSV and ot
   ```
 
 &nbsp;
-# 2. Software usage
+# 3. Software usage
 The Software Package provides the following examples for the LibSV:
  - acquire_image
    - basic sensor configuration - available controls: pixel format, frame size, gain, exposure, frame rate
@@ -220,7 +220,7 @@ In addition, the Software Package provides one example for the LibArgus:
 
 - **Note**: This example is supported for all image sensors, except the IMX570 (ToF) sensor. Using the IMX570 with argus_camera will result in application crash, and the platform may need to be restarted.
 
-## 2.1 Building and using LibSV examples
+## 3.1 Building and using LibSV examples
 The Software Package provides a prebuilt version of examples, as well as the source version, which can be modified and rebuilt.
 
 Prerequisites for running and building example applications:
@@ -233,7 +233,7 @@ The gcc and g++ compilers can be installed with the following command:
 sudo apt install build-essential
 ```
 
-### 2.1.1 Using the generic prebuilt examples
+### 3.1.1 Using the generic prebuilt examples
 The prebuilt examples are available in `~/framos-libsv/libsv/bin/`, while the argus_camera example is installed to `~/framos-libsv/libargus`
 
 The command below demonstrates how to launch the `display_image` example, but is also applicable to the other examples.
@@ -244,7 +244,7 @@ The command below demonstrates how to launch the `display_image` example, but is
 
 
 
-### 2.1.2 Building examples
+### 3.1.2 Building examples
 
 LibSV examples can be modified and rebuilt from source.
 1. The Jetson Multimeda API package must be installed. To install this package, connect the Target System to the Internet and execute the following command:
@@ -266,13 +266,13 @@ LibSV examples can be modified and rebuilt from source.
     ~/framos-libsv/libsv/examples/build/display_image
     ```
 
-## 2.2 LibArgus example
+## 3.2 LibArgus example
 
 - **Note**: LibArgus is supported on the Nvidia Jetson platforms only
 - The LibArgus library is automatically installed with L4T OS, and is using the hardware Image Signal Processing available on Nvidia Jetson platforms.
 - The sources of LibArgus examples are provided by Nvidia as part of the Jetson Multimedia API.
 
-### 2.2.1 Using the prebuilt example
+### 3.2.1 Using the prebuilt example
 The `argus_camera` can be launched by the following command:
 
    ```
@@ -291,7 +291,7 @@ To select the resolution in `argus_camera` application, launch it with `-h` argu
    ~/framos-libsv/libargus/argus_camera --sensormode=0
    ```
 
-### 2.2.2 Building argus_camera example
+### 3.2.2 Building argus_camera example
 
 1. Install Jetson Multimeda API as described in [2.1.2 Building examples](#213-building-examples).
 
@@ -318,8 +318,8 @@ To select the resolution in `argus_camera` application, launch it with `-h` argu
    The executable file is located in `~/argus_camera_build/apps/camera/ui/camera`.
    These instructions were adapted from the `README.txt` provided by Nvidia in `/usr/src/jetson_multimedia_api/argus/`.
 
-## 2.3 Other V4L2 Software
-### 2.3.1 V4L2 debug applications
+## 3.3 Other V4L2 Software
+### 3.3.1 V4L2 debug applications
 - This is an optional step as those packages are mostly for debug/validation usage when developing the drivers. 
 
 1. Add `universe` repository:
@@ -347,7 +347,7 @@ To select the resolution in `argus_camera` application, launch it with `-h` argu
     v4l2-ctl --stream-mmap --set-ctrl frame_rate=30000000
     ```
 
-### 2.3.2 V4L2 NV Extensions API
+### 3.3.2 V4L2 NV Extensions API
 The Software Package also provides examples of using the libv4l2_nvargus interface for streaming. More information about this interface can be found on https://docs.nvidia.com/jetson/l4t-multimedia/group__V4L2Argus.html. There are three examples equivalent to the examples described in [2. Software usage](#2-software-usage):
 
 - acquire_image_isp
@@ -364,7 +364,7 @@ To launch the `display_image_isp` , execute the following command:
 These examples can also be modified and rebuilt, using the same procedure as described in [2.1.3 Building examples](#213-building-examples).
 More information can be found inside Readme file in `~/framos-libsv`.
 
-### 2.3.3 GStreamer
+### 3.3.3 GStreamer
 GStreamer is a framework for creating streaming media applications. Its features can be used  within C++ or Python applications, as well as directly through the Linux command line using the `gst-launch` tool. The `nvarguscamerasrc` GStreamer plugin required for streaming can be installed with the following command:
 
 ```
@@ -379,11 +379,11 @@ gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 sensor-mode=0 ! nv3dsink
 Use the `CTRL+C` to stop GStreamer application.
 
 &nbsp;
-# 3. Appendix
+# 4. Appendix
 
-## 3.1 V4L2 API - Supported Features
+## 4.1 V4L2 API - Supported Features
 
-### 3.1.1 Timestamps in LibSV
+### 4.1.1 Timestamps in LibSV
 Each acquired frame in LibSV has a timestamp provided by the V4L2 driver on the specific platform. The examples below show how to acquire time stamps in `acquire_image` and `acquire_image_c` application.
 
 The `acquire_image` source code must be modified in order to acquire time stamps. One of the possible ways to achieve this is shown in the snippet below, where the `CaptureImage()` function in `acquire_image.cpp` file was modified.
@@ -404,10 +404,10 @@ Equivalent modifications for the `acquire_image_c` application are shown in the 
 
 ![time stamps C](./docs/images/acquire_image_c_timestamps.png)
 
-## 3.2 Known issues
+## 4.2 Known issues
 Issues that are known are listed in this chapter. If the specific issue has a workaround, this is also described.
 
-### 3.2.1 Known issues on Nvidia Jetson platforms
+### 4.2.1 Known issues on Nvidia Jetson platforms
 
 1. Error when launching `display_image` or `display_image_isp`: 
 
