@@ -1,18 +1,7 @@
-<font size = "6"> **FRAMOS Sensor Module Ecosystem - Software User Guide** </font>
-
-<font size = "5"> Version Info </font> <br>
-Version: 3.4.0 <br>
-Date: 2024-05-29
-
 # Table of Contents
-- [Table of Contents](#table-of-contents)
 - [1. Basic Installation](#1-basic-installation)
   - [1.1 Prerequisites](#11-prerequisites)
   - [1.2 Automatic installation of required libraries](#12-automatic-installation-of-required-libraries)
-  - [1.3 Manual installation](#13-manual-installation)
-    - [1.3.1 Installation of the OpenCV library](#131-installation-of-the-opencv-library)
-    - [1.3.2 Installation of the LibSV library](#132-installation-of-the-libsv-library)
-    - [1.3.3 Installation of the additional required libraries](#133-installation-of-the-additional-required-libraries)
 - [2. Software usage](#2-software-usage)
   - [2.1 Building and using LibSV examples](#21-building-and-using-libsv-examples)
     - [2.1.1 Using the generic prebuilt examples](#211-using-the-generic-prebuilt-examples)
@@ -34,9 +23,7 @@ Date: 2024-05-29
 
 
 
-# 1. Basic Installation
-
-Getting started with [FRAMOS Sensor Module Ecosystem](https://www.framos.com/en/fsm-startup) and FSM_Jetson-*_UserGuide.
+# 1. Installation on target system(Jetson platform)
 
 This document contains software installation instructions for most FRAMOS Sensor Module Ecosystem devices on Nvidia Jetson platforms (AGX Orin, Orin Nano, and Orin NX).
 Furthermore, customer will be able to modify and rebuilt example applications, and use additional software in order to stream from an image sensor.
@@ -45,84 +32,32 @@ The FRAMOS Sensor Module Ecosystem Software Package includes LibSV - library for
 
 ## 1.1 Prerequisites
 
-- Target System with installed FRAMOS Sensor Driver (see `FSM_Jetson_UserGuide`)
+- Target System with installed FRAMOS Sensor Driver
 
 - Target System with Internet access, required for automatic installation of the dependencies
 
-- `framos-libsv*.tar.gz` package copied to the Target System
-  - The `framos-libsv*.tar.gz` package can be copied to the home directory on the Target System using the SSH as shown below:
 
-    ```
-    scp ~/Downloads/framos-libsv*.tar.gz <Target System user name>@<Target System IP address>:.
-    ```   
-  - On the Target System, extract the archive to `home` directory:
-    
-    ```
-    cd
-    tar xvzfp framos-libsv_*_arm64.tar.gz
-    ```
-
-Next steps describe installation procedures of required software libraries. These libraries can be installed using an automated script as described in the [following chapter](#12-automatic-installation-of-required-libraries) or manually, following the instructions in chapter [1.3 Manual installation](#13-manual-installation).
-
-## 1.2 Automatic installation of required libraries
+## 1.2 Installation
 An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands
 
-```
-cd ~/framos-libsv/bin/
-sudo ./install.sh
-```
-
-## 1.3 Manual installation 
-Each  library can be also installed individually as described in the following subchapters.
-
-### 1.3.1 Installation of the OpenCV library
-
-1. Copy the content of extracted `opencv/lib` directory to `/usr/lib/`:
-    ```
-    sudo cp -R ~/framos-libsv/opencv/lib/* /usr/lib/.
-    ```
-2. Copy the content of the extracted `opencv/include` directory to `/usr/local/include/`:
-    ```
-    sudo cp -R ~/framos-libsv/opencv/include/* /usr/local/include/.
-    ```
-3. Copy the content of the extracted `opencv/share` directory to `/usr/local/share/`:
-    ```
-    sudo cp -R ~/framos-libsv/opencv/share/* /usr/local/share/.
-    ```
-4. Rebuild library cache
-    ```
-    sudo ldconfig
-    ```
-
-### 1.3.2 Installation of the LibSV library
-
-1. Copy the content of the extracted `libsv/lib` directory to `/usr/lib/`:
-    ```
-    sudo cp -R ~/framos-libsv/libsv/lib/* /usr/lib/.
-    ```
-2. Copy the content of the `include` directory to `/usr/local/include/`:
-    ```
-    sudo cp -R ~/framos-libsv/libsv/include/* /usr/local/include/.
-    ```
-3. Rebuild library cache
-    ```
-    sudo ldconfig
-    ```
-    
-
-### 1.3.3 Installation of the additional required libraries
-
-1. add `universe` repository:
-    ```
-    sudo add-apt-repository universe
-    sudo apt-get update
-    ```
-2. install `libgtkglext1` and `libcanberra-gtk0` libraries:
-    ```
-    sudo apt-get install libgtkglext1 libcanberra-gtk0
-    ```
-
-
+1. Clone the Framos git repository to the Home directory on the Jetson platform:
+  ```
+  cd ~
+  
+  git clone https://github.com/framosgmbh/framos-jetson-libsv.git
+  ```
+2. An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands:
+  ```
+  cd ~/framos-jetson-libsv/bin
+  
+  sudo ./install.sh
+  ```
+3. Run prebuilded apps, for example display_image:
+  ```
+  cd ~/framos-jetson-libsv/libsv/bin
+  
+  ./display_image
+  ```
 
 &nbsp;
 # 2. Software usage
@@ -366,19 +301,3 @@ Issues that are known are listed in this chapter. If the specific issue has a wo
 5. If the driver is supporting different pixel formats on certain resolution, control ranges will be taken from the first mode (first supported pixel resolution) and it could be that before first stream those are not the maximum supported ranges by sensor for that resolution and pixel format. Control ranges will be correctly updated after the start stream.
 
 6. V4L2 NV Extensions API supports only one camera per process. Controlling two or more cameras from the same application is not possible. In case of multiple cameras, each camera can be controlled through its own instance of the application.
-
-&nbsp;
-# 4. Revision History
-
-| Version | Date       | Description                                                  |
-| ------- | ---------- | ------------------------------------------------------------ |
-| 3.4.0   | 2024-05-29 | Updated chapters "1.2 Automatic installation of required libraries", "2. Software Usage", "2.3.3 GStreamer". |
-| 3.3.0   | 2024-04-15 | Updated chapter "1. Basic Installation". Removed chapter "2.1.2 Using the prebuilt ToF example". |
-| 3.2.0   | 2023-09-15 | Updated chapter "1. Basic Installation".                      |
-| 3.1.0   | 2023-03-15 | Added chapter "2.1.2 Using the prebuilt ToF example". Updated chapters "2.2 LibArgus example", "2.3.1 V4L2 debug applications", "3.1.1 Timestamps in LibSV".                        |
-| 2.3.0   | 2022-08-03 | Added chapter "Install the VTK library". Updated chapters "Using and building LibSV examples". |
-| 2.1.0   | 2021-11-05 | Added chapter "V4L2 NV Extensions API". Supported platform TX2 NX. Updated chapters "Using and building LibSV examples", "Using and building LibArgus examples" and "Known issues". |
-| 2.0.0   | 2021-04-16 | Added instructions for .deb package.                          |
-| 1.0.2   | 2020-12-01 | Minor bug fixes and improvements.                             |
-| 1.0.1   | 2020-03-19 | Updated chapter: "Using LibArgus examples".                   |
-| 1.0.0   | 2020-03-05 | Initial release.                                              |
