@@ -1,7 +1,7 @@
 # Table of Contents
-- [1. Basic Installation](#1-basic-installation)
+- [1. Installation on target system(Jetson platform)](#1-installation-on-target-systemjetson-platform)
   - [1.1 Prerequisites](#11-prerequisites)
-  - [1.2 Automatic installation of required libraries](#12-automatic-installation-of-required-libraries)
+  - [1.2 Installation](#12-installation)
 - [2. Software usage](#2-software-usage)
   - [2.1 Building and using LibSV examples](#21-building-and-using-libsv-examples)
     - [2.1.1 Using the generic prebuilt examples](#211-using-the-generic-prebuilt-examples)
@@ -19,8 +19,6 @@
   - [3.2 Known issues](#32-known-issues)
     - [3.2.1 Known issues on Nvidia Jetson platforms](#321-known-issues-on-nvidia-jetson-platforms)
 - [4. Revision History](#4-revision-history)
-
-
 
 
 # 1. Installation on target system(Jetson platform)
