@@ -1,27 +1,169 @@
 # Table of Contents
-- [1. Installation on target system(Jetson platform)](#1-installation-on-target-systemjetson-platform)
-  - [1.1 Prerequisites](#11-prerequisites)
-  - [1.2 Installation](#12-installation)
-- [2. Software usage](#2-software-usage)
-  - [2.1 Building and using LibSV examples](#21-building-and-using-libsv-examples)
-    - [2.1.1 Using the generic prebuilt examples](#211-using-the-generic-prebuilt-examples)
-    - [2.1.2 Building examples](#213-building-examples)
-  - [2.2 LibArgus example](#22-libargus-example)
-    - [2.2.1 Using the prebuilt example](#221-using-the-prebuilt-example)
-    - [2.2.2 Building argus\_camera example](#222-building-argus_camera-example)
-  - [2.3 Other V4L2 Software](#23-other-v4l2-software)
-    - [2.3.1 V4L2 debug applications](#231-v4l2-debug-applications)
-    - [2.3.2 V4L2 NV Extensions API](#232-v4l2-nv-extensions-api)
-    - [2.3.3 GStreamer](#233-gstreamer)
-- [3. Appendix](#3-appendix)
-  - [3.1 V4L2 API - Supported Features](#31-v4l2-api---supported-features)
-    - [3.1.1 Timestamps in LibSV](#311-timestamps-in-libsv)
-  - [3.2 Known issues](#32-known-issues)
-    - [3.2.1 Known issues on Nvidia Jetson platforms](#321-known-issues-on-nvidia-jetson-platforms)
-- [4. Revision History](#4-revision-history)
+- [1. Getting Started](#1-getting-started)
+- [2. Installation on target system(Jetson platform)](#2-installation-on-target-systemjetson-platform)
+  - [2.1 Prerequisites](#21-prerequisites)
+  - [2.2 Installation](#22-installation)
+- [3. Software usage](#3-software-usage)
+  - [3.1 Building and using LibSV examples](#31-building-and-using-libsv-examples)
+    - [3.1.1 Using the generic prebuilt examples](#311-using-the-generic-prebuilt-examples)
+    - [3.1.2 Building examples](#312-building-examples)
+  - [3.2 LibArgus example](#32-libargus-example)
+    - [3.2.1 Using the prebuilt example](#321-using-the-prebuilt-example)
+    - [3.2.2 Building argus\_camera example](#322-building-argus_camera-example)
+  - [3.3 Other V4L2 Software](#33-other-v4l2-software)
+    - [3.3.1 V4L2 debug applications](#331-v4l2-debug-applications)
+    - [3.3.2 V4L2 NV Extensions API](#332-v4l2-nv-extensions-api)
+    - [3.3.3 GStreamer](#333-gstreamer)
+- [4. Appendix](#4-appendix)
+  - [4.1 V4L2 API - Supported Features](#41-v4l2-api---supported-features)
+    - [4.1.1 Timestamps in LibSV](#411-timestamps-in-libsv)
+  - [4.2 Known issues](#42-known-issues)
+    - [4.2.1 Known issues on Nvidia Jetson platforms](#421-known-issues-on-nvidia-jetson-platforms)
 
 
-# 1. Installation on target system(Jetson platform)
+# 1. Getting Started
+## Disclaimer
+
+Software provided in this package is in the prototype stage of development and is not intended for use in production.
+
+## Supported platforms
+
+- Jetson AGX Orin
+  - L4T 36.3, JetPack 6.0
+- Jetson Orin Nano
+  - L4T 36.3, JetPack 6.0
+- Jetson Orin NX
+  - L4T 36.3, JetPack 6.0
+
+## LibSV software library
+
+### About 
+
+LibSV (Streamlined V4L2 Library) is a software library that provides simplified and consistent control of sensors exposed using V4L2 API.
+
+Main features of LibSV are:
+
+- ease of use - simple interface that wraps the complex and low-level V4L2 API 
+- consistency - consistent interface across all supported platforms
+
+### Interface
+
+Interfaces for following languages are provided:
+
+- C++
+- C
+
+LibSV interface is documented in the file `/usr/include/sv/sv.h`.
+
+### Examples
+
+#### Available examples
+
+- acquire_image   - basic C++ example that configures sensors and acquires images
+- save_image      - C++ example that saves acquired images as raw files
+- display_image   - C++ example that displays acquired images using OpenCV
+- acquire_image_c - basic C example that configures sensor and acquires images
+- save_image_c    - C example that saves acquired images as raw files
+
+#### Executable examples
+
+Executable examples are located in `libsv/bin` folder.
+
+#### Example sources
+
+Source code for examples is located in `libsv/examples` folder.
+
+Examples can be built using the `libsv/examples/bin/build.sh` script.
+
+Prerequisites for building:
+- g++ compiler
+- OpenCV 4.5.2
+- libgtkglext1
+- libcanberra-gtk0
+- jetson_multimedia_api package
+  - can be installed with `sudo apt install nvidia-l4t-jetson-multimedia-api`
+
+### Platform-specific processing
+
+Most user-space applications cannot handle raw data provided by image sensors. Moreover, different image pipelines on different platforms produce different raw outputs. Because of that, LibSV can reformat the raw data it acquires from image sensor into a raw format that most applications can handle and that is consistent across platforms. Note that using this feature may decrease performance. See examples for reference.
+
+## Package contents
+
+### `bin/`
+- `install.sh` - script for installation of required libraries
+
+### `Changelog.txt`
+- Revision history for this package
+
+### `docs/`
+
+#### `docs/images/`
+- Images required by FSM_Software_UserGuide.md
+
+### `FSM_Software_UserGuide.md`
+- User guide for this package
+
+### `libargus/`
+
+- `argus_camera` - example application that uses LibArgus software library to capture image from sensor, part of the Tegra Multimedia API
+- `LICENSE.txt` - LibArgus license
+
+### `libsv/`
+
+#### `libsv/bin/`
+
+- Executable LibSV examples
+
+#### `libsv/examples/`
+
+- Source code and build script for LibSV examples
+
+#### `libsv/include/`
+
+- LibSV library headers
+
+#### `libsv/lib/`
+
+- LibSV software library
+
+### `opencv/`
+
+- Headers, binaries, readme and license for OpenCV v4.5.2. It is used by LibSV examples to process and display image
+
+
+## V4L2 NV Extensions API
+This package also contains examples of using libv4l2_nvargus interface for streaming.
+
+### Available examples
+- acquire_image_isp - basic C++ example that configures sensors and acquires images
+- save_image_isp    - C++ example that saves acquired images as raw files
+- display_image_isp - C++ example that displays acquired images using OpenCV
+
+### Executable examples
+
+Executable examples are located in `libsv/bin` folder. For using the display_image_isp example, libgtkglext1 package is required.
+
+### Examples source
+
+Source code for examples is located in `libsv/examples` folder.
+
+Examples can be built using the `libsv/examples/bin/build.sh` script.
+
+Prerequisites for building:
+
+- g++/gcc compiler
+- OpenCV 4.5.2
+- libgtkglext1
+- libcanberra-gtk0
+- jetson_multimedia_api package
+  - can be installed with `sudo apt install nvidia-l4t-jetson-multimedia-api`
+
+### Known issues - V4L2 NV Extensions API
+- V4L2 NV Extensions API supports only one camera per process. Controlling two or more cameras from the same application is not possible. In case of multiple cameras, each camera can be controlled through its on instance of the application.
+- Modes with 8bpp are not supported.
+- On some sensors, the max frame rate for 12bpp modes is limited to the max frame rate of the same frame size in 10bpp mode.
+
+# 2. Installation on target system(Jetson platform)
 
 This document contains software installation instructions for most FRAMOS Sensor Module Ecosystem devices on Nvidia Jetson platforms (AGX Orin, Orin Nano, and Orin NX).
 Furthermore, customer will be able to modify and rebuilt example applications, and use additional software in order to stream from an image sensor.
