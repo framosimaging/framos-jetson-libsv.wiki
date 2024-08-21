@@ -388,11 +388,11 @@ Each acquired frame in LibSV has a timestamp provided by the V4L2 driver on the 
 
 The `acquire_image` source code must be modified in order to acquire time stamps. One of the possible ways to achieve this is shown in the snippet below, where the `CaptureImage()` function in `acquire_image.cpp` file was modified.
 
-![time stamps](./docs/images/acquire_image_timestamps.png)
+![](https://github.com/framosimaging/framos-jetson-libsv/blob/l4t-r36.3/docs/images/acquire_image_timestamps.png)
 
 The output on modified `acquire_image` is shown below, where an image sensor was started streaming with 10 fps.
 
-![time stamps output](./docs/images/acquire_image_timestamps_output.png)
+![](https://github.com/framosimaging/framos-jetson-libsv/blob/l4t-r36.3/docs/images/acquire_image_timestamps_output.png)
 
 The values in the fourth column in the output represent the time in seconds since the Target System is up and running. The values in the last column represent the time in microseconds passed since last second. To put in another way, the difference between any two consecutive values from the last column represents the duration of a frame, which when inverted, shows an actual number of frames per second. For example:
 
@@ -402,7 +402,7 @@ The values in the fourth column in the output represent the time in seconds sinc
 
 Equivalent modifications for the `acquire_image_c` application are shown in the snippet below.
 
-![time stamps C](./docs/images/acquire_image_c_timestamps.png)
+![](https://github.com/framosimaging/framos-jetson-libsv/blob/l4t-r36.3/docs/images/acquire_image_c_timestamps.png)
 
 ## 4.2 Known issues
 Issues that are known are listed in this chapter. If the specific issue has a workaround, this is also described.
