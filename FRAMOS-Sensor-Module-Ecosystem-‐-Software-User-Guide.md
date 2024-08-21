@@ -1,8 +1,8 @@
 # Table of Contents
 - [1. Getting Started](#1-getting-started)
-- [2. Installation on target system(Jetson platform)](#2-installation-on-target-systemjetson-platform)
+- [2. Clone, Install and Run on target system(Jetson platform)](#2-clone-install-and-run-on-target-systemjetson-platform)
   - [2.1 Prerequisites](#21-prerequisites)
-  - [2.2 Installation](#22-installation)
+  - [2.2 Clone, Install and Run](#22-clone-install-and-run)
 - [3. Software usage](#3-software-usage)
   - [3.1 Building and using LibSV examples](#31-building-and-using-libsv-examples)
     - [3.1.1 Using the generic prebuilt examples](#311-using-the-generic-prebuilt-examples)
@@ -163,7 +163,7 @@ Prerequisites for building:
 - Modes with 8bpp are not supported.
 - On some sensors, the max frame rate for 12bpp modes is limited to the max frame rate of the same frame size in 10bpp mode.
 
-# 2. Installation on target system(Jetson platform)
+# 2. Clone, Install and Run on target system(Jetson platform)
 
 This document contains software installation instructions for most FRAMOS Sensor Module Ecosystem devices on Nvidia Jetson platforms (AGX Orin, Orin Nano, and Orin NX).
 Furthermore, customer will be able to modify and rebuilt example applications, and use additional software in order to stream from an image sensor.
@@ -177,7 +177,7 @@ The FRAMOS Sensor Module Ecosystem Software Package includes LibSV - library for
 - Target System with Internet access, required for automatic installation of the dependencies
 
 
-## 2.2 Installation
+## 2.2 Clone, Install and Run
 An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands
 
 1. Clone the Framos git repository to the Home directory on the Jetson platform:
