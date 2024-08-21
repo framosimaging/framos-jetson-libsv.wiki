@@ -1,5 +1,3 @@
-# Clone, Install and Run on target system(Jetson platform)
-
 This document contains software installation instructions for most FRAMOS Sensor Module Ecosystem devices on Nvidia Jetson platforms (AGX Orin, Orin Nano, and Orin NX).
 Furthermore, customer will be able to modify and rebuilt example applications, and use additional software in order to stream from an image sensor.
 
