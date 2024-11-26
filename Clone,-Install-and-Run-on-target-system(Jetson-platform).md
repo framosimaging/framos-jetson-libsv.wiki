@@ -21,13 +21,13 @@ An automated installation script covers the installation of OpenCV, LibSV and ot
   ```
 2. Checkout to the branch depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
   ```
-  cd ~/framos-jetson-drivers
+  cd ~/framos-jetson-libsv
 
   git checkout l4t-r36.3
   ```
   or
   ```
-  cd ~/framos-jetson-drivers
+  cd ~/framos-jetson-libsv
 
   git checkout l4t-r36.4
   ```
