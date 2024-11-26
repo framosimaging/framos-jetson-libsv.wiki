@@ -186,13 +186,25 @@ An automated installation script covers the installation of OpenCV, LibSV and ot
   
   git clone https://github.com/framosimaging/framos-jetson-libsv.git
   ```
-2. An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands:
+2. Checkout to the branch depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
+  ```
+  cd ~/framos-jetson-libsv
+
+  git checkout l4t-r36.3
+  ```
+  or
+  ```
+  cd ~/framos-jetson-libsv
+
+  git checkout l4t-r36.4
+  ```
+3. An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands:
   ```
   cd ~/framos-jetson-libsv/bin
   
   sudo ./install.sh
   ```
-3. Run prebuilded apps, for example display_image:
+4. Run prebuilded apps, for example display_image:
   ```
   cd ~/framos-jetson-libsv/libsv/bin
   
