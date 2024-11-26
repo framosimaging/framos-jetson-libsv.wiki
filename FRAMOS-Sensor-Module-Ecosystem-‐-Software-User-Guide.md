@@ -29,11 +29,8 @@ Software provided in this package is in the prototype stage of development and i
 ## Supported platforms
 
 - Jetson AGX Orin
-  - L4T 36.3, JetPack 6.0
 - Jetson Orin Nano
-  - L4T 36.3, JetPack 6.0
 - Jetson Orin NX
-  - L4T 36.3, JetPack 6.0
 
 ## LibSV software library
 
