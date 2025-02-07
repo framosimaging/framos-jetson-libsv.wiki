@@ -413,11 +413,7 @@ With the LibSV repository cloned to the ```home``` directory, the LibSV library 
 ```
 
 ```
- cmake ..
-```
-
-```
- make
+ cmake .. && make
 ```
 
 The library will be built in ```~/framos-jetson-libsv/libsv/build``` directory.
