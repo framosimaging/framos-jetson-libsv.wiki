@@ -235,7 +235,7 @@ The Software Package provides a prebuilt version of examples, as well as the sou
 
 Prerequisites for running and building example applications:
 - Installed OpenCV, LibSV, Jetson Multimedia API, libgtkglext1 and libcanberra-gtk0 libraries
-- The gcc and g++ compilers are required for building examples from source
+- The gcc and g++ compilers and CMake are required for building examples from source
 
 The gcc and g++ compilers can be installed with the following command:
 
