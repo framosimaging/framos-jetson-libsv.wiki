@@ -387,6 +387,8 @@ gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 sensor-mode=0 ! nv3dsink
 
 Use the `CTRL+C` to stop GStreamer application.
 
+## 3.4 Building LibSV from source
+
 &nbsp;
 # 4. Appendix
 
