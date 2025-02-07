@@ -249,7 +249,7 @@ The prebuilt examples are available in `~/framos-jetson-libsv/libsv/bin/`, while
 The command below demonstrates how to launch the `display_image` example, but is also applicable to the other examples.
 
 ```
-~/framos-libsv/libsv/bin/display_image
+~/framos-libsv/libsv/bin/display_image/display_image
 ```
 
 
