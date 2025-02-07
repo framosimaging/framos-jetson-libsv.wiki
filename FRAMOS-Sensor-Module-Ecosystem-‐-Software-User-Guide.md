@@ -244,7 +244,7 @@ sudo apt install build-essential
 ```
 
 ### 3.1.1 Using the generic prebuilt examples
-The prebuilt examples are available in `~/framos-libsv/libsv/bin/`, while the argus_camera example is installed to `~/framos-libsv/libargus`
+The prebuilt examples are available in `~/framos-jetson-libsv/libsv/bin/`, while the argus_camera example is installed to `~/framos-libsv/libargus`
 
 The command below demonstrates how to launch the `display_image` example, but is also applicable to the other examples.
 
@@ -257,23 +257,35 @@ The command below demonstrates how to launch the `display_image` example, but is
 ### 3.1.2 Building examples
 
 LibSV examples can be modified and rebuilt from source.
-1. The Jetson Multimeda API package must be installed. To install this package, connect the Target System to the Internet and execute the following command:
+1. LibSV examples require OpenCV components for build. These components are installed with step 3. of the chapter [2.2 Clone, Install and Run](#22-clone-install-and-run). The Jetson Multimeda API and CMake packages must be installed. To install all required packages, connect the Target System to the Internet and execute the following command:
 
    ```
-   sudo apt update && sudo apt install nvidia-l4t-jetson-multimedia-api
+   sudo apt update && sudo apt install gcc g++ nvidia-l4t-jetson-multimedia-api cmake -y
    ```
 
 
-2. Modify the source code in `~/framos-libsv/libsv/examples` as needed using your preferred text editor, and launch the build script:
+2. Modify the source code in `~/framos-jetson-libsv/libsv/examples` as needed using your preferred text editor, and use the following commands to build the examples: 
 
    ```
-   ~/framos-libsv/libsv/examples/bin/build.sh
+    cd ~/framos-jetson-libsv/libsv/examples/
    ```
 
-   This script will build all examples and place the resulting binaries in the `~/framos-libsv/libsv/examples/build` directory. To launch the built `display_image` example, execute the following command:
+   ```
+    mkdir build && cd build
+   ```
+
+   ```
+    cmake ..
+   ```
+
+   ```
+    make
+   ```
+
+   The examples and place the resulting binaries in the `~/framos-jetson-libsv/libsv/examples/build` directory. To launch the built `display_image` example, execute the following command:
 
     ```
-    ~/framos-libsv/libsv/examples/build/display_image
+    ~/framos-jetson-libsv/libsv/examples/build/display_image
     ```
 
 ## 3.2 LibArgus example
