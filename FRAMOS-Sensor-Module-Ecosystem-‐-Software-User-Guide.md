@@ -275,11 +275,7 @@ LibSV examples can be modified and rebuilt from source.
    ```
 
    ```
-    cmake ..
-   ```
-
-   ```
-    make
+    cmake .. && make
    ```
 
    The examples are built in `~/framos-jetson-libsv/libsv/examples/build` directory. To launch the `display_image` example, execute the following command:
