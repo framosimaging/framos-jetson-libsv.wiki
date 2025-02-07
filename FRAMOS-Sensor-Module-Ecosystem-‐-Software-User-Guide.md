@@ -14,6 +14,7 @@
     - [3.3.1 V4L2 debug applications](#331-v4l2-debug-applications)
     - [3.3.2 V4L2 NV Extensions API](#332-v4l2-nv-extensions-api)
     - [3.3.3 GStreamer](#333-gstreamer)
+  - [3.4 Building LibSV from source](#34-building-libsv-from-source)
 - [4. Appendix](#4-appendix)
   - [4.1 V4L2 API - Supported Features](#41-v4l2-api---supported-features)
     - [4.1.1 Timestamps in LibSV](#411-timestamps-in-libsv)
@@ -388,6 +389,30 @@ gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 sensor-mode=0 ! nv3dsink
 Use the `CTRL+C` to stop GStreamer application.
 
 ## 3.4 Building LibSV from source
+The LibSV can be build from source on any Nvidia Jetson platform. The packages required for build can be installed with the following command:
+```
+ sudo apt update && sudo apt install gcc g++ cmake -y
+```
+
+With the LibSV repository cloned to the ```home``` directory, the LibSV library can be build with the following commands:
+
+```
+ cd ~/framos-jetson-libsv/libsv/
+```
+
+```
+ mkdir build && cd build
+```
+
+```
+ cmake ..
+```
+
+```
+ make
+```
+
+The library will be built in ```~/framos-jetson-libsv/libsv/build``` directory.
 
 &nbsp;
 # 4. Appendix
