@@ -380,7 +380,7 @@ To launch the `display_image_isp` , execute the following command:
 ```
 
 These examples can also be modified and rebuilt, using the same procedure as described in [2.1.3 Building examples](#213-building-examples).
-More information can be found inside Readme file in `~/framos-libsv`.
+More information can be found inside Readme file in `~/framos-jetson-libsv`.
 
 ### 3.3.3 GStreamer
 GStreamer is a framework for creating streaming media applications. Its features can be used  within C++ or Python applications, as well as directly through the Linux command line using the `gst-launch` tool. The `nvarguscamerasrc` GStreamer plugin required for streaming can be installed with the following command:
