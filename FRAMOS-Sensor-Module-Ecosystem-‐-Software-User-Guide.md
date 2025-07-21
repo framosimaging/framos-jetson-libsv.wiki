@@ -244,12 +244,12 @@ sudo apt install build-essential
 ```
 
 ### 3.1.1 Using the generic prebuilt examples
-The prebuilt examples are available in `~/framos-jetson-libsv/libsv/bin/`, while the argus_camera example is installed to `~/framos-libsv/libargus`
+The prebuilt examples are available in `~/framos-jetson-libsv/libsv/bin/`, while the argus_camera example is installed to `~/framos-jetson-libsv/libargus`
 
 The command below demonstrates how to launch the `display_image` example, but is also applicable to the other examples.
 
 ```
-~/framos-libsv/libsv/bin/display_image/display_image
+~/framos-jetson-libsv/libsv/bin/display_image/display_image
 ```
 
 
@@ -294,19 +294,19 @@ LibSV examples can be modified and rebuilt from source.
 The `argus_camera` can be launched by the following command:
 
    ```
-   ~/framos-libsv/libargus/argus_camera
+   ~/framos-jetson-libsv/libargus/argus_camera
    ```
 
 The `argus_camera` accepts also command line arguments. A list of all available arguments can be obtained by executing the following command:
 
    ```
-   ~/framos-libsv/libargus/argus_camera -h
+   ~/framos-jetson-libsv/libargus/argus_camera -h
    ```
 
 To select the resolution in `argus_camera` application, launch it with `-h` argument and look under `--sensormode` property, where all supported resolutions are listed. An example command for selecting the first supported resolution is shown below:
 
    ```
-   ~/framos-libsv/libargus/argus_camera --sensormode=0
+   ~/framos-jetson-libsv/libargus/argus_camera --sensormode=0
    ```
 
 ### 3.2.2 Building argus_camera example
@@ -372,11 +372,11 @@ The Software Package also provides examples of using the libv4l2_nvargus interfa
 - display_image_isp
 - save_image_isp
 
-Furthermore, these examples are provided as prebuilt binaries and as source files. The prebuilt binaries are available in `~/framos-libsv/libsv/bin` directory.
+Furthermore, these examples are provided as prebuilt binaries and as source files. The prebuilt binaries are available in `~/framos-jetson-libsv/libsv/bin` directory.
 To launch the `display_image_isp` , execute the following command:
 
 ```
-~/framos-libsv/libsv/bin/display_image_isp
+~/framos-jetson-libsv/libsv/bin/display_image_isp
 ```
 
 These examples can also be modified and rebuilt, using the same procedure as described in [2.1.3 Building examples](#213-building-examples).
