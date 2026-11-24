@@ -188,13 +188,13 @@ An automated installation script covers the installation of OpenCV, LibSV and ot
   ```
   cd ~/framos-jetson-libsv
 
-  git checkout l4t-r36.3
+  git checkout l4t-r39.2.1
   ```
   or
   ```
   cd ~/framos-jetson-libsv
 
-  git checkout l4t-r36.4
+  git checkout l4t-r39.2.1
   ```
 3. An automated installation script covers the installation of OpenCV, LibSV and other required libraries. To install these libraries, execute the following commands:
   ```
