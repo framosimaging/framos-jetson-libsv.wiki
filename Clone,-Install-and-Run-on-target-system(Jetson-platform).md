@@ -20,12 +20,12 @@ An automated installation script covers the installation of OpenCV, LibSV and ot
   git clone https://github.com/framosimaging/framos-jetson-libsv.git
   ```
 2. Checkout to the "Framos branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to Framos branch l4t-r36.4.3
+    - **Example:** For Jetpack/L4T version 7.2.1/39.2.1 checkout to Framos branch l4t-r39.2.1
 
        ```
        cd ~/framos-jetson-libsv
 
-       git checkout l4t-r36.4.3
+       git checkout l4t-r39.2.1
        ```
 
      - "Framos branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-libsv?tab=readme-ov-file#short-procedure)
